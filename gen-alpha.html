@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generations | Q-MANIA</title>
+    <link rel="stylesheet" href="src/styles/global.css">
+    <style>
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        .gen-header {
+            text-align: center;
+            padding: 20px 20px 10px;
+            /* Reduced padding */
+        }
+
+        .gen-title {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            /* Reduced from 3rem */
+            color: var(--accent-cyan);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 5px;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 10px rgba(0, 243, 255, 0.2);
+            }
+
+            to {
+                text-shadow: 0 0 20px rgba(0, 243, 255, 0.6);
+            }
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 40px;
+            left: 40px;
+            text-decoration: none;
+            color: var(--accent-orange);
+            font-family: var(--font-heading);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .back-btn:hover {
+            transform: translateX(-5px);
+            text-shadow: 0 0 10px var(--accent-orange);
+        }
+
+        /* Division Sections */
+        .content-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 10px;
+            /* Reduced gap */
+            padding: 0 10px 10px;
+            flex-wrap: wrap;
+            /* Fallback for smaller screens */
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .division-section {
+            padding: 10px;
+            position: relative;
+            flex: 1;
+            /* Equal width */
+            min-width: 250px;
+            /* Minimum width before wrapping */
+        }
+
+        .div-title {
+            text-align: center;
+            font-family: var(--font-heading);
+            font-size: 1.3rem;
+            /* Reduced from 2rem */
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+            padding-bottom: 5px;
+        }
+
+        .div-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+        }
+
+        /* Nexus Specifics */
+        .div-title.nexus {
+            color: var(--accent-cyan);
+            text-shadow: 0 0 15px rgba(0, 243, 255, 0.4);
+        }
+
+        .div-title.nexus::after {
+            background: var(--accent-cyan);
+            box-shadow: 0 0 10px var(--accent-cyan);
+        }
+
+        /* Vibe Specifics */
+        .div-title.vibe {
+            color: var(--accent-purple);
+            text-shadow: 0 0 15px rgba(188, 19, 254, 0.4);
+        }
+
+        .div-title.vibe::after {
+            background: var(--accent-purple);
+            box-shadow: 0 0 10px var(--accent-purple);
+        }
+
+        /* Pulse Specifics */
+        .div-title.pulse {
+            color: var(--accent-orange);
+            text-shadow: 0 0 15px rgba(255, 107, 0, 0.4);
+        }
+
+        .div-title.pulse::after {
+            background: var(--accent-orange);
+            box-shadow: 0 0 10px var(--accent-orange);
+        }
+
+        .member-grid {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            /* Reduced gap */
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .badge-styled {
+            display: inline-flex;
+            flex-direction: column;
+            /* Stack name and branch vertical */
+            align-items: center;
+            justify-content: center;
+            padding: 8px 15px;
+            /* Reduced padding */
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(5px);
+            color: white;
+            font-family: var(--font-heading);
+            font-size: 0.9rem;
+            /* Reduced font size */
+            text-decoration: none;
+            transition: all 0.3s ease;
+            clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            width: 240px;
+            /* Slightly reduced fixed width */
+            /* Fixed width for perfect alignment */
+            text-align: center;
+        }
+
+        .badge-styled:hover {
+            transform: translateY(-3px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Nexus Badges */
+        .nexus-zone .badge-styled {
+            border-left: 4px solid var(--accent-cyan);
+        }
+
+        .nexus-zone .badge-styled:hover {
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.2);
+            border-color: var(--accent-cyan);
+        }
+
+        /* Vibe Badges */
+        .vibe-zone .badge-styled {
+            border-left: 4px solid var(--accent-purple);
+        }
+
+        .vibe-zone .badge-styled:hover {
+            box-shadow: 0 0 20px rgba(188, 19, 254, 0.2);
+            border-color: var(--accent-purple);
+        }
+
+        /* Pulse Badges */
+        .pulse-zone .badge-styled {
+            border-left: 4px solid var(--accent-orange);
+        }
+
+        .pulse-zone .badge-styled:hover {
+            box-shadow: 0 0 20px rgba(255, 107, 0, 0.2);
+            border-color: var(--accent-orange);
+        }
+
+        /* Graphics Decoration */
+        .circuit-line {
+            position: absolute;
+            z-index: -1;
+            opacity: 0.3;
+            pointer-events: none;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Global Quantum Background -->
+    <canvas id="quantum-field"
+        style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -10; background: #05070a;"></canvas>
+
+    <a href="index.html" class="back-btn">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 12H5M12 19l-7-7 7-7" />
+        </svg>
+        ACCIO HOME
+    </a>
+
+    <div class="gen-header">
+        <h1 class="gen-title">Generation Alpha</h1>
+        <p style="color: var(--text-muted); max-width: 800px; margin: 0 auto; font-size: 1.1rem; line-height: 1.6;">
+            Generation Alpha marks the first successful expansion of the Q-Mania system. Following the Core Team, this
+            cohort amplified our resonance through specialized divisions.
+        </p>
+    </div>
+
+    <div class="content-wrapper">
+        <!-- NEXUS DIVISION (Technical) -->
+        <div class="division-section nexus-zone">
+            <h2 class="div-title nexus">NEXUS DIVISION <span
+                    style="font-size: 1rem; opacity: 0.7; display: block; margin-top: 5px; font-family: var(--font-body);">
+                    Technical</span></h2>
+
+            <div class="member-grid">
+                <a href="https://www.linkedin.com/in/akanshha-sonowal-689982365/" target="_blank" class="badge-styled">
+                    <span>Akanshha Sonowal</span>
+                    <span
+                        style="font-size: 0.8em; opacity: 0.7; margin-top: 5px; font-family: var(--font-body);">[Branch]</span>
+                </a>
+                <a href="https://www.linkedin.com/in/aryxnsinhx0710/" target="_blank" class="badge-styled">
+                    <span>Aryan Sinha</span>
+                    <span
+                        style="font-size: 0.8em; opacity: 0.7; margin-top: 5px; font-family: var(--font-body);">[Branch]</span>
+                </a>
+                <a href="https://www.linkedin.com/in/harsh-agrawal-6290b1273/" target="_blank" class="badge-styled">
+                    <span>Harsh Agrawal</span>
+                    <span
+                        style="font-size: 0.8em; opacity: 0.7; margin-top: 5px; font-family: var(--font-body);">[Branch]</span>
+                </a>
+                <a href="https://www.linkedin.com/in/piyush-mishra-1119b3254/" target="_blank" class="badge-styled">
+                    <span>Piyush Mishra</span>
+                    <span
+                        style="font-size: 0.8em; opacity: 0.7; margin-top: 5px; font-family: var(--font-body);">[Branch]</span>
+                </a>
+                <a href="https://www.linkedin.com/in/tanveer-singh-saini-6555b2323/" target="_blank"
+                    class="badge-styled">
+                    <span>Tanveer Singh</span>
+                    <span
+                        style="font-size: 0.8em; opacity: 0.7; margin-top: 5px; font-family: var(--font-body);">[Branch]</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- VIBE DIVISION (Design) -->
+        <div class="division-section vibe-zone">
+            <h2 class="div-title vibe">VIBE DIVISION <span
+                    style="font-size: 1rem; opacity: 0.7; display: block; margin-top: 5px; font-family: var(--font-body);">
+                    Design & Creativity</span></h2>
+
+            <div class="member-grid">
+                <a href="https://www.linkedin.com/in/sarthak-mehta-698457310/" target="_blank" class="badge-styled">
+                    <span>Sarthak Mehta</span>
+                    <span
+                        style="font-size: 0.8em; opacity: 0.7; margin-top: 5px; font-family: var(--font-body);">[Branch]</span>
+                </a>
+                <span class="badge-styled">
+                    <span>Anshita Sharma</span>
+                    <span
+                        style="font-size: 0.8em; opacity: 0.7; margin-top: 5px; font-family: var(--font-body);">[Branch]</span>
+                </span>
+            </div>
+        </div>
+
+        <!-- PULSE DIVISION (Operations & Management) -->
+        <div class="division-section pulse-zone" style="padding-bottom: 100px;">
+            <h2 class="div-title pulse">PULSE DIVISION <span
+                    style="font-size: 1rem; opacity: 0.7; display: block; margin-top: 5px; font-family: var(--font-body);">
+                    Operations & Management</span></h2>
+
+            <div class="member-grid">
+                <span class="badge-styled">
+                    <span>Raj Malhotra</span>
+                    <span
+                        style="font-size: 0.8em; opacity: 0.7; margin-top: 5px; font-family: var(--font-body);">[Branch]</span>
+                </span>
+                <a href="https://www.linkedin.com/in/vansh-verma-564b7331b/" target="_blank" class="badge-styled">
+                    <span>Vansh Verma</span>
+                    <span
+                        style="font-size: 0.8em; opacity: 0.7; margin-top: 5px; font-family: var(--font-body);">[Branch]</span>
+                </a>
+                <span class="badge-styled">
+                    <span>Aishwarya</span>
+                    <span
+                        style="font-size: 0.8em; opacity: 0.7; margin-top: 5px; font-family: var(--font-body);">[Branch]</span>
+                </span>
+                <a href="https://www.linkedin.com/in/aditi-singh-36b994375/" target="_blank" class="badge-styled">
+                    <span>Aditi Singh</span>
+                    <span
+                        style="font-size: 0.8em; opacity: 0.7; margin-top: 5px; font-family: var(--font-body);">[Branch]</span>
+                </a>
+                <span class="badge-styled">
+                    <span>Sumit</span>
+                    <span
+                        style="font-size: 0.8em; opacity: 0.7; margin-top: 5px; font-family: var(--font-body);">[Branch]</span>
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let particles = [];
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            initParticles();
+        }
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.vx = (Math.random() - 0.5) * 0.5;
+                this.vy = (Math.random() - 0.5) * 0.5;
+                this.size = Math.random() * 2 + 1;
+                this.color = Math.random() > 0.5 ? '#00F3FF' : '#BC13FE';
+                this.isAtom = Math.random() > 0.7;
+                this.angle = Math.random() * Math.PI * 2;
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                if (this.x < 0) this.x = width; if (this.x > width) this.x = 0;
+                if (this.y < 0) this.y = height; if (this.y > height) this.y = 0;
+
+                if (this.isAtom) {
+                    this.angle += 0.05;
+                }
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+
+                if (this.isAtom) {
+                    const orbitRadius = this.size * 5 + 5;
+                    const ex = this.x + Math.cos(this.angle) * orbitRadius;
+                    const ey = this.y + Math.sin(this.angle) * orbitRadius;
+
+                    ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, orbitRadius, 0, Math.PI * 2);
+                    ctx.stroke();
+
+                    ctx.beginPath();
+                    ctx.arc(ex, ey, 1.5, 0, Math.PI * 2);
+                    ctx.fillStyle = '#fff';
+                    ctx.fill();
+                }
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            const count = Math.floor(width * height / 20000);
+            for (let i = 0; i < count; i++) particles.push(new Particle());
+        } function animate() {
+            ctx.clearRect(0, 0,
+                width, height); for (let i = 0; i < particles.length; i++) {
+                    particles[i].update(); particles[i].draw();
+                    for (let j = i; j < particles.length; j++) {
+                        const dx = particles[i].x - particles[j].x; const
+                            dy = particles[i].y - particles[j].y; const dist = Math.sqrt(dx * dx + dy * dy); if (dist < 120) {
+                                ctx.beginPath(); ctx.strokeStyle = `rgba(0, 243, 255, ${0.2 * (1 - dist / 120)})`; ctx.lineWidth = 0.5;
+                                ctx.moveTo(particles[i].x, particles[i].y); ctx.lineTo(particles[j].x, particles[j].y); ctx.stroke();
+                            }
+                    }
+                } requestAnimationFrame(animate);
+        } window.addEventListener('resize', resize); resize(); animate();
+    </script>
+</body>
+
+</html>

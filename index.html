@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Q-Mania | Exploring the Quantum Realm</title>
+    <meta name="description" content="Official website of Q-Mania, the Quantum Physics Club of NIT Jalandhar." />
+    <!-- Global CSS -->
+    <link rel="stylesheet" href="src/styles/global.css">
+    <style>
+        /* Additional styles for things handled by React state previously */
+        .nav-fixed {
+            background: rgba(11, 14, 20, 0.8) !important;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Timeline JS-driven styles replacement */
+        .timeline-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-cyan) !important;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Global Quantum Background -->
+    <canvas id="quantum-field"
+        style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -10; background: #05070a;"></canvas>
+
+    <!-- Navbar -->
+    <nav id="navbar"
+        style="position: fixed; top: 0; width: 100%; height: 80px; display: flex; justify-content: space-between; align-items: center; padding: 0 5%; z-index: 1000; transition: all 0.3s ease; background: transparent;">
+
+        <div style="display: flex; align-items: center; gap: 20px;">
+            <!-- Hamburger Toggle (Moved to Left) -->
+            <button id="sidebar-toggle" style="background: transparent; border: none; cursor: pointer; color: white;">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 6H20M4 12H20M4 18H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </button>
+
+            <!-- Logo Group -->
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <img src="assets/logo.png" alt="Q-Mania Logo" style="height: 50px; width: auto; border-radius: 10px;">
+                <div
+                    style="font-family: var(--font-heading); font-weight: 800; font-size: 1.5rem; color: var(--accent-orange); letter-spacing: 1px;">
+                    Q-MANIA <span style="color: var(--accent-cyan)">.</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Desktop Menu -->
+        <div class="desktop-menu" style="display: flex; align-items: center;">
+            <a href="#home" class="nav-link">Home</a>
+            <a href="#about" class="nav-link">About</a>
+            <a href="#journey" class="nav-link">Journey</a>
+            <a href="#team" class="nav-link">Team</a>
+            <a href="#gallery" class="nav-link">Gallery</a>
+            <a href="https://www.linkedin.com/company/qmania/" target="_blank"
+                style="margin-left: 2rem; padding: 0.6rem 1.5rem; background-color: var(--accent-orange); color: #000; font-weight: 700; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.5px; border: none; cursor: pointer; text-decoration: none; font-family: var(--font-heading);">
+                Join Us
+            </a>
+        </div>
+    </nav>
+
+    <!-- Sidebar (Left) -->
+    <div id="sidebar-overlay"
+        style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1001; opacity: 0; visibility: hidden; transition: all 0.3s ease;">
+    </div>
+    <div id="sidebar"
+        style="position: fixed; top: 0; left: -300px; width: 300px; height: 100%; background: var(--bg-deep); z-index: 1002; transition: all 0.3s ease; border-right: 1px solid rgba(255,255,255,0.1); padding: 30px; display: flex; flex-direction: column;">
+        <button id="sidebar-close"
+            style="align-self: flex-end; background: transparent; border: none; color: white; margin-bottom: 30px;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
+
+        <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 20px;">
+            <p style="color: var(--text-muted); font-style: italic; margin-bottom: 10px;">Where quantum ideas
+                converge...</p>
+
+            <a href="#" class="sidebar-link"
+                style="color: var(--accent-cyan); font-weight: 700; text-decoration: none; font-size: 1.1rem; display: block; padding: 10px; border: 1px solid rgba(0, 243, 255, 0.3); border-radius: 8px; background: rgba(0, 243, 255, 0.05);">
+                Quantum Computing League
+            </a>
+
+            <!-- Content to be added later -->
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 20px;">More coming soon...</p>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home"
+        style="height: 100vh; width: 100%; display: flex; justify-content: center; align-items: center; position: relative; overflow: hidden; padding-top: 80px;">
+        <!-- Removed Particle Container -->
+
+        <!-- Atom Animation -->
+        <div id="atom-container"
+            style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 600px; height: 600px; z-index: 0; opacity: 0.3; pointer-events: none;">
+            <div class="atom">
+                <div class="nucleus"></div>
+                <div class="orbit orbit-1"></div>
+                <div class="orbit orbit-2"></div>
+                <div class="orbit orbit-3"></div>
+            </div>
+        </div>
+
+        <div style="text-align: center; z-index: 2; padding: 0 20px;">
+            <h2
+                style="color: var(--accent-orange); letter-spacing: 3px; font-size: 1rem; margin-bottom: 1rem; text-transform: uppercase; font-family: var(--font-heading);">
+                Welcome to the Quantum Realm
+            </h2>
+            <h1 class="hero-title"
+                style="font-size: clamp(3rem, 8vw, 6rem); font-weight: 800; background: linear-gradient(to right, #fff, #a5a5a5); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 2rem; line-height: 1.1; font-family: var(--font-heading);">
+                EXPLORING THE <br />
+                <span class="text-gradient hover-glow">QUANTUM REALM</span>
+            </h1>
+            <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto 3rem; font-size: 1.1rem;">
+                Dive into the mysteries of entanglement, superposition, and quantum computing.
+                Q-Mania is where physics meets the future.
+            </p>
+
+            <div style="display: flex; gap: 20px; justify-content: center;">
+                <a href="#gallery"
+                    style="text-decoration: none; padding: 1rem 2.5rem; background: transparent; border: 1px solid var(--accent-cyan); color: var(--accent-cyan); font-size: 1rem; font-weight: 600; border-radius: 50px; box-shadow: 0 0 15px rgba(0, 243, 255, 0.2); cursor: pointer;">
+                    Explore Events
+                </a>
+                <a href="https://www.instagram.com/q.mania_nitj?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
+                    target="_blank" class="cta-button"
+                    style="text-decoration: none; padding: 1rem 2.5rem; background: var(--accent-orange); color: #000; font-size: 1rem; font-weight: 700; border-radius: 50px; border: none; cursor: pointer; display: inline-block;">
+                    Join the Mania
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" style="padding: 100px 0; background: rgba(5, 7, 10, 0.6); position: relative;">
+        <div class="container reveal">
+            <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 50px; font-family: var(--font-heading);">
+                About <span class="text-gradient">Q-Mania</span>
+            </h2>
+
+            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 40px; align-items: stretch;">
+                <div class="team-card"
+                    style="width: 500px; text-align: left; padding: 40px; border-color: rgba(255, 107, 0, 0.3);">
+                    <h3
+                        style="color: var(--accent-orange); font-size: 1.5rem; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px;">
+                        Our Vision
+                    </h3>
+                    <p style="color: #ccc; font-size: 1rem; line-height: 1.7;">
+                        Q-Mania started with a simple question: "What lies beyond the classical?" <br><br>
+                        Our vision is to demystify the abstract world of Quantum Mechanics and foster a vibrant culture
+                        of research and innovation at NIT Jalandhar. We strive to bridge the challenging gap between
+                        theoretical physics and practical engineering applications, igniting a passion for the unknown.
+                    </p>
+                </div>
+
+                <div class="team-card"
+                    style="width: 500px; text-align: left; padding: 40px; border-color: rgba(0, 243, 255, 0.3);">
+                    <h3
+                        style="color: var(--accent-cyan); font-size: 1.5rem; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px;">
+                        The Future Ahead
+                    </h3>
+                    <p style="color: #ccc; font-size: 1rem; line-height: 1.7;">
+                        We aim forward to building a robust community of quantum enthusiasts who don't just learn, but
+                        contribute. <br><br>
+                        From hosting deep-dive workshops and national hackathons to collaborative research projects,
+                        Q-Mania is dedicated to empowering students to lead the next wave of the quantum revolution.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section id="journey" style="padding: 100px 0; background: rgba(5, 7, 10, 0.7); overflow: hidden;">
+        <div class="container">
+            <h2
+                style="font-size: 2.5rem; margin-bottom: 50px; border-left: 4px solid var(--accent-orange); padding-left: 20px; color: white;">
+                Our Journey</h2>
+
+            <div id="timeline-scroll"
+                style="display: flex; overflow-x: auto; gap: 100px; padding: 50px 20px; scroll-snap-type: x mandatory; scrollbar-width: none; position: relative;">
+                <!-- Connector Line -->
+                <div
+                    style="position: absolute; top: 50%; left: 0; width: 300%; height: 2px; background: rgba(255, 255, 255, 0.1); z-index: 0; transform: translateY(15px);">
+                </div>
+
+                <!-- Cards (Injected via JS for DRY or hardcoded) -->
+                <!-- We will hardcode for simplicity of single file robust view -->
+                <div class="timeline-item"
+                    style="min-width: 300px; scroll-snap-align: center; position: relative; z-index: 1;">
+                    <div class="node"></div>
+                    <div class="timeline-card">
+                        <div class="year">Feb 2025</div>
+                        <h3>Club Founded</h3>
+                        <p>Q-Mania begins its journey to explore the quantum realm.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item"
+                    style="min-width: 300px; scroll-snap-align: center; position: relative; z-index: 1;">
+                    <div class="node"></div>
+                    <div class="timeline-card">
+                        <div class="year">March 2025</div>
+                        <h3>Workshop</h3>
+                        <p>Our first major workshop introducing quantum circuits.</p>
+                    </div>
+                </div>
+
+                <!-- New Items -->
+                <div class="timeline-item"
+                    style="min-width: 300px; scroll-snap-align: center; position: relative; z-index: 1;">
+                    <div class="node"></div>
+                    <div class="timeline-card">
+                        <div class="year">April 2025</div>
+                        <h3>Q-Trivia</h3>
+                        <p>Utkansh 2025: A mind-bending quantum quiz event.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item"
+                    style="min-width: 300px; scroll-snap-align: center; position: relative; z-index: 1;">
+                    <div class="node"></div>
+                    <div class="timeline-card">
+                        <div class="year">April 2025</div>
+                        <h3>Club Inductions</h3>
+                        <p>Welcoming the first cohort of quantum enthusiasts.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item"
+                    style="min-width: 300px; scroll-snap-align: center; position: relative; z-index: 1;">
+                    <div class="node"></div>
+                    <div class="timeline-card">
+                        <div class="year">Sept 2025</div>
+                        <h3>Orientation</h3>
+                        <p>Introducing the new session to the world of Q-Mania.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item"
+                    style="min-width: 300px; scroll-snap-align: center; position: relative; z-index: 1;">
+                    <div class="node"></div>
+                    <div class="timeline-card">
+                        <div class="year">Nov 2025</div>
+                        <h3>Cybersecurity</h3>
+                        <p>Workshop on Quantum Cryptography and Security.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item"
+                    style="min-width: 300px; scroll-snap-align: center; position: relative; z-index: 1;">
+                    <div class="node"></div>
+                    <div class="timeline-card">
+                        <div class="year">Jan 2026</div>
+                        <h3>Movie Screening</h3>
+                        <p>Screening of 'Arrival': Analyzing the physics of time.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item"
+                    style="min-width: 300px; scroll-snap-align: center; position: relative; z-index: 1;">
+                    <div class="node"></div>
+                    <div class="timeline-card">
+                        <div class="year">Feb 2026</div>
+                        <h3>Club Inductions</h3>
+                        <p>Growing the family with new curious minds.</p>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" style="padding: 80px 0; background: rgba(5, 7, 10, 0.8); position: relative;">
+        <!-- Background decorative glow -->
+        <div
+            style="position: absolute; top: 0; right: 0; width: 50%; height: 50%; background: radial-gradient(circle, rgba(188, 19, 254, 0.1) 0%, transparent 70%); z-index: 0;">
+        </div>
+
+        <div class="container" style="position: relative; z-index: 1;">
+            <!-- Faculty Coordinators -->
+            <h2 class="reveal"
+                style="text-align: center; font-size: 2.5rem; margin-bottom: 20px; font-family: var(--font-heading);">
+                Our <span class="text-gradient">Mentors</span>
+            </h2>
+            <p
+                style="text-align: center; color: var(--text-muted); margin-bottom: 40px; text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem;">
+                Faculty Coordinators
+            </p>
+
+            <div class="reveal"
+                style="display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; margin-bottom: 80px;">
+                <!-- Dr. Sounak Nandi -->
+                <div class="team-card faculty-card"
+                    style="width: 400px; text-align: left; border-color: rgba(255, 107, 0, 0.3);">
+                    <h4 class="name" style="color: var(--accent-orange); font-size: 1.4rem; margin-bottom: 5px;">Dr.
+                        Sounak Nandi</h4>
+                    <div class="role" style="color: white; font-weight: 600; margin-bottom: 15px; font-size: 1rem;">
+                        Department of Electrical Engineering</div>
+                    <p style="font-size: 0.95rem; color: #ccc; line-height: 1.6;">
+                        <strong style="color: var(--accent-cyan); display: block; margin-bottom: 5px;">Focus
+                            Area:</strong>
+                        Bridging the gap between classical electrical systems and quantum-inspired engineering. Dr.
+                        Nandi provides the foundational engineering oversight for the club’s technical projects and
+                        research initiatives.
+                    </p>
+                </div>
+
+                <!-- Dr. Abhinav Pratap Singh -->
+                <div class="team-card faculty-card"
+                    style="width: 400px; text-align: left; border-color: rgba(0, 243, 255, 0.3);">
+                    <h4 class="name" style="color: var(--accent-orange); font-size: 1.4rem; margin-bottom: 5px;">Dr.
+                        Abhinav Pratap Singh</h4>
+                    <div class="role" style="color: white; font-weight: 600; margin-bottom: 15px; font-size: 1rem;">
+                        Department of Physics</div>
+                    <p style="font-size: 0.95rem; color: #ccc; line-height: 1.6;">
+                        <strong style="color: var(--accent-cyan); display: block; margin-bottom: 5px;">Focus
+                            Area:</strong>
+                        Theoretical and Experimental Physics. Dr. Singh guides the club in exploring the fundamental
+                        mysteries of the quantum realm, ensuring the scientific accuracy of our workshops and deep-dive
+                        sessions.
+                    </p>
+                </div>
+            </div>
+
+            <div
+                style="width: 100%; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent); margin-bottom: 60px;">
+            </div>
+
+            <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 20px; font-family: var(--font-heading);">
+                Meet the <span class="text-gradient">Unknowns</span>
+            </h2>
+            <p
+                style="text-align: center; color: var(--text-muted); margin-bottom: 40px; text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem;">
+                Core Team
+            </p>
+
+            <div style="display: flex; flex-direction: column; gap: 30px; align-items: center; width: 100%;">
+
+                <!-- Executives (Leads + Co-Leads) -->
+                <div style="width: 100%; text-align: center;">
+                    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 20px;">
+                        <!-- Leads -->
+                        <a href="https://www.linkedin.com/in/guransh-singh-khurana-8b614a319/" target="_blank"
+                            class="team-card compact border-orange" style="display: block; text-decoration: none;">
+                            <div class="glow-ring"></div>
+                            <div class="initials">GS</div>
+                            <h4 class="name">Guransh Singh</h4>
+                            <div class="role" style="color: var(--accent-orange); font-weight: 700;">Lead</div>
+                        </a>
+                        <a href="https://www.linkedin.com/in/gursimarpreet-s-7b89b228b/" target="_blank"
+                            class="team-card compact border-orange" style="display: block; text-decoration: none;">
+                            <div class="glow-ring"></div>
+                            <div class="initials">GS</div>
+                            <h4 class="name">Gursimarpreet Singh</h4>
+                            <div class="role" style="color: var(--accent-orange); font-weight: 700;">Lead</div>
+                        </a>
+                        <!-- Co-Leads -->
+                        <a href="https://www.linkedin.com/in/navkaran-singh-navi/" target="_blank"
+                            class="team-card compact co-lead border-cyan"
+                            style="display: block; text-decoration: none;">
+                            <div class="initials">NS</div>
+                            <h4 class="name">Navkaran Singh</h4>
+                            <div class="role" style="color: var(--accent-cyan); font-weight: 700;">Co-Lead</div>
+                        </a>
+                        <div class="team-card compact co-lead border-cyan">
+                            <div class="initials">SB</div>
+                            <h4 class="name">Seerat Birdi</h4>
+                            <div class="role" style="color: var(--accent-cyan); font-weight: 700;">Co-Lead</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Heads / Leads (Grid) -->
+                <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; width: 100%;">
+                    <a href="https://www.linkedin.com/in/vinayak-rai-057b8a287/" target="_blank"
+                        class="team-card compact border-purple" style="display: block; text-decoration: none;">
+                        <div class="initials" style="border-color: rgba(255,255,255,0.2);">VR</div>
+                        <h4 class="name">Vinayak Rai</h4>
+                        <div class="role" style="font-size: 0.8rem;">Management Lead</div>
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/viraj-singh-35643b290/" target="_blank"
+                        class="team-card compact border-purple" style="display: block; text-decoration: none;">
+                        <div class="initials" style="border-color: rgba(255,255,255,0.2);">VS</div>
+                        <h4 class="name">Viraj Singh</h4>
+                        <div class="role" style="font-size: 0.8rem;">Operations Lead</div>
+                    </a>
+
+                    <div class="team-card compact border-purple">
+                        <div class="initials" style="border-color: rgba(255,255,255,0.2);">AK</div>
+                        <h4 class="name">Amanpreet Kaur</h4>
+                        <div class="role" style="font-size: 0.8rem;">Design Lead</div>
+                    </div>
+
+                    <div class="team-card compact border-purple">
+                        <div class="initials" style="border-color: rgba(255,255,255,0.2);">GV</div>
+                        <h4 class="name">Gaurav Verma</h4>
+                        <div class="role" style="font-size: 0.8rem;">PR Lead</div>
+                    </div>
+
+                    <a href="https://www.linkedin.com/in/sanchit-chopra/" target="_blank"
+                        class="team-card compact border-purple" style="display: block; text-decoration: none;">
+                        <div class="initials" style="border-color: rgba(255,255,255,0.2);">SC</div>
+                        <h4 class="name">Sanchit Chopra</h4>
+                        <div class="role" style="font-size: 0.8rem;">Technical Lead</div>
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/anish-bansal-bb3576290/" target="_blank"
+                        class="team-card compact border-purple" style="display: block; text-decoration: none;">
+                        <div class="initials" style="border-color: rgba(255,255,255,0.2);">AB</div>
+                        <h4 class="name">Anish Bansal</h4>
+                        <div class="role" style="font-size: 0.8rem;">Treasurer</div>
+                    </a>
+                </div>
+
+                <!-- Generation Alpha -->
+                <!-- Quantum Generations Links -->
+                <div style="width: 100%; text-align: center; margin-top: 80px;">
+                    <h3 class="reveal"
+                        style="color: white; text-transform: uppercase; letter-spacing: 4px; font-size: 1.5rem; margin-bottom: 40px; font-family: var(--font-heading);">
+                        Quantum Generations
+                    </h3>
+                    <div class="reveal" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 40px;">
+                        <!-- Gen Alpha Link -->
+                        <a href="gen-alpha.html" class="team-card"
+                            style="width: 300px; text-decoration: none; border-color: var(--accent-cyan);">
+                            <div
+                                style="width: 100%; height: 2px; background: var(--accent-cyan); box-shadow: 0 0 15px var(--accent-cyan); margin-bottom: 20px;">
+                            </div>
+                            <h4
+                                style="color: var(--accent-cyan); font-family: var(--font-heading); font-size: 1.5rem; margin-bottom: 15px;">
+                                Generation Alpha</h4>
+                            <p style="color: #bbb; font-size: 0.9rem;">The second generation. Amplifying the momentum
+                                initiated by the Core.</p>
+                            <div
+                                style="margin-top: 20px; color: var(--accent-cyan); font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 10px;">
+                                ACCESS DATA <span style="font-size: 1.2rem;">&rarr;</span>
+                            </div>
+                        </a>
+
+                        <!-- Gen Beta Link -->
+                        <a href="gen-beta.html" class="team-card"
+                            style="width: 300px; text-decoration: none; border-color: var(--accent-purple);">
+                            <div
+                                style="width: 100%; height: 2px; background: var(--accent-purple); box-shadow: 0 0 15px var(--accent-purple); margin-bottom: 20px;">
+                            </div>
+                            <h4
+                                style="color: var(--accent-purple); font-family: var(--font-heading); font-size: 1.5rem; margin-bottom: 15px;">
+                                Generation Beta</h4>
+                            <p style="color: #bbb; font-size: 0.9rem;">The third wave. Expanding our quantum
+                                entanglement further.</p>
+                            <div
+                                style="margin-top: 20px; color: var(--accent-purple); font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 10px;">
+                                ACCESS DATA <span style="font-size: 1.2rem;">&rarr;</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" style="padding: 100px 0; background: #080A0F;">
+        <div class="container">
+            <h2 style="text-align: center; font-size: 3rem; margin-bottom: 60px;">
+                Relive the <span style="color: var(--accent-orange)">Mania</span>
+            </h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+                <!-- Gallery Items -->
+                <div class="gallery-item">Event 1</div>
+                <div class="gallery-item">Event 2</div>
+                <div class="gallery-item">Event 3</div>
+                <div class="gallery-item">Event 4</div>
+                <div class="gallery-item">Event 5</div>
+                <div class="gallery-item">Event 6</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="background: #05070A; padding: 60px 0 20px; border-top: 1px solid #1a1f2e; color: #888;">
+        <div class="container" style="text-align: center;">
+            <div style="margin-bottom: 2rem; display: flex; justify-content: center; gap: 30px;">
+                <a href="https://www.instagram.com/q.mania_nitj?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
+                    target="_blank" style="color: white; font-weight: 600;">Instagram</a>
+                <a href="https://www.linkedin.com/company/qmania/" target="_blank"
+                    style="color: white; font-weight: 600;">LinkedIn</a>
+            </div>
+            <p>&copy; 2026 Q-Mania. Made by the <span style="color: var(--accent-orange)">Nexus Division</span>.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('nav-fixed');
+            } else {
+                nav.classList.remove('nav-fixed');
+            }
+        });
+
+        // Sidebar Toggle
+        const sidebar = document.getElementById('sidebar');
+        const sidebarOverlay = document.getElementById('sidebar-overlay');
+        const sidebarToggle = document.getElementById('sidebar-toggle');
+        const sidebarClose = document.getElementById('sidebar-close');
+
+        function openSidebar() {
+            sidebar.style.left = '0';
+            sidebarOverlay.style.visibility = 'visible';
+            sidebarOverlay.style.opacity = '1';
+        }
+
+        function closeSidebar() {
+            sidebar.style.left = '-300px';
+            sidebarOverlay.style.opacity = '0';
+            setTimeout(() => {
+                sidebarOverlay.style.visibility = 'hidden';
+            }, 300);
+        }
+
+        sidebarToggle.addEventListener('click', openSidebar);
+        sidebarClose.addEventListener('click', closeSidebar);
+        sidebarOverlay.addEventListener('click', closeSidebar);
+
+        // Global Quantum Field Animation
+        const canvas = document.getElementById('quantum-field');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let particles = [];
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            initParticles();
+        }
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.vx = (Math.random() - 0.5) * 0.5;
+                this.vy = (Math.random() - 0.5) * 0.5;
+                this.size = Math.random() * 2 + 1;
+                this.color = Math.random() > 0.5 ? '#00F3FF' : '#BC13FE';
+                this.isAtom = Math.random() > 0.7; // 30% are atoms
+                this.angle = Math.random() * Math.PI * 2;
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                if (this.x < 0) this.x = width;
+                if (this.x > width) this.x = 0;
+                if (this.y < 0) this.y = height;
+                if (this.y > height) this.y = 0;
+
+                if (this.isAtom) {
+                    this.angle += 0.05;
+                }
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+
+                // Draw Orbiting Electron if Atom
+                if (this.isAtom) {
+                    const orbitRadius = this.size * 5 + 5;
+                    const ex = this.x + Math.cos(this.angle) * orbitRadius;
+                    const ey = this.y + Math.sin(this.angle) * orbitRadius;
+
+                    ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, orbitRadius, 0, Math.PI * 2);
+                    ctx.stroke();
+
+                    ctx.beginPath();
+                    ctx.arc(ex, ey, 1.5, 0, Math.PI * 2);
+                    ctx.fillStyle = '#fff';
+                    ctx.fill();
+                }
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            const count = Math.floor(width * height / 20000); // Responsive count
+            for (let i = 0; i < count; i++) particles.push(new Particle());
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+
+                for (let j = i; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 120) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(0, 243, 255, ${0.2 * (1 - dist / 120)})`; // Faint connections
+                        ctx.lineWidth = 0.5;
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', resize);
+        resize();
+        animate();
+
+        // Horizontal Scroll
+        const timeline = document.getElementById('timeline-scroll');
+        timeline.addEventListener('wheel', (e) => {
+            if (e.deltaY !== 0) {
+                e.preventDefault();
+                timeline.scrollLeft += e.deltaY;
+            }
+        });
+
+        // Reveal on Scroll Logic
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    // Optional: Stop observing once revealed
+                    // revealObserver.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Targeted Elements
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // Staggered Grid/Flex Reveal
+        const staggerObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        // Auto-add .reveal-grid-item to certain collections if not manual
+        document.querySelectorAll('.team-card, .gallery-item, .neighborhood-badge').forEach((el, index) => {
+            el.classList.add('reveal-grid-item');
+            el.style.transitionDelay = `${(index % 5) * 0.1}s`; // Stagger effect
+            staggerObserver.observe(el);
+        });
+    </script>
+</body>
+
+</html>

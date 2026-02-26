@@ -1,0 +1,391 @@
+/* Global Design System - Q-Mania */
+@import url('https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;800&family=Orbitron:wght@400;500;700;900&display=swap');
+
+:root {
+  /* Color Palette */
+  --bg-deep: #05070a;
+  /* Darkened background */
+  --bg-glass: rgba(11, 14, 20, 0.7);
+  --text-main: #E0E0E0;
+  --text-muted: #A0A0A0;
+
+  /* Accents */
+  --accent-orange: #FF6B00;
+  /* Assumed Logo Orange */
+  --accent-cyan: #00F3FF;
+  --accent-purple: #BC13FE;
+
+  /* Gradients */
+  --quantum-gradient: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+
+  /* Typography */
+  --font-heading: 'Orbitron', sans-serif;
+  --font-body: 'Exo 2', sans-serif;
+
+  /* Spacing */
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 32px;
+  --spacing-xl: 64px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-deep);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  color: white;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.3s ease;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  font-family: var(--font-heading);
+}
+
+/* Utilities */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-md);
+}
+
+.nav-link {
+  margin-left: 2rem;
+  color: var(--text-main);
+  font-weight: 500;
+  position: relative;
+  font-size: 0.95rem;
+}
+
+.text-gradient {
+  background: var(--quantum-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.glow {
+  text-shadow: 0 0 10px rgba(0, 243, 255, 0.5), 0 0 20px rgba(188, 19, 254, 0.3);
+}
+
+/* Timeline Components */
+.node {
+  width: 30px;
+  height: 30px;
+  background: var(--bg-deep);
+  border: 2px solid var(--accent-cyan);
+  border-radius: 50%;
+  margin: 0 auto 20px;
+  position: relative;
+  box-shadow: 0 0 10px var(--accent-cyan);
+  z-index: 2;
+}
+
+.node::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 10px;
+  height: 10px;
+  background: var(--accent-purple);
+  border-radius: 50%;
+}
+
+.timeline-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 30px;
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  text-align: center;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+  cursor: pointer;
+}
+
+.timeline-card .year {
+  color: var(--accent-orange);
+  font-weight: 800;
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+}
+
+.timeline-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+}
+
+.timeline-card p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* Faculty Card Specifics */
+.faculty-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.faculty-card .name {
+  margin-top: 0;
+}
+
+/* Team Components */
+.team-card {
+  background: rgba(11, 14, 20, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  padding: 40px 30px;
+  width: 250px;
+  text-align: center;
+  position: relative;
+  transition: all 0.4s ease;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+}
+
+.team-card.compact {
+  width: 160px;
+  /* Smaller width to fit 6 in a row */
+  padding: 20px 10px;
+  /* Reduced padding */
+}
+
+/* Role-based Border Styles */
+/* Role-based Border Styles */
+.team-card.border-orange {
+  border-color: var(--accent-orange);
+  box-shadow: 0 0 15px rgba(255, 107, 0, 0.2);
+}
+
+.team-card.border-orange:hover {
+  border-color: var(--accent-orange);
+  box-shadow: 0 0 30px rgba(255, 107, 0, 0.6);
+}
+
+.team-card.border-cyan {
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 15px rgba(0, 243, 255, 0.2);
+}
+
+.team-card.border-cyan:hover {
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 30px rgba(0, 243, 255, 0.6);
+}
+
+.team-card.border-purple {
+  border-color: var(--accent-purple);
+  box-shadow: 0 0 15px rgba(188, 19, 254, 0.2);
+}
+
+.team-card.border-purple:hover {
+  border-color: var(--accent-purple);
+  box-shadow: 0 0 30px rgba(188, 19, 254, 0.6);
+}
+
+.team-card.compact .initials {
+  width: 50px;
+  height: 50px;
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+}
+
+.team-card:hover {
+  transform: translateY(-10px);
+  border-color: var(--accent-orange);
+  box-shadow: 0 0 30px rgba(255, 107, 0, 0.1);
+}
+
+.team-card.co-lead:hover {
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 30px rgba(0, 243, 255, 0.1);
+}
+
+.team-card .initials {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, #1a1f2e, #0B0E14);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  margin: 0 auto 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: white;
+  position: relative;
+  z-index: 2;
+  transition: all 0.3s ease;
+}
+
+.team-card:hover .initials {
+  border-color: var(--accent-orange);
+  color: var(--accent-orange);
+  box-shadow: 0 0 15px rgba(255, 107, 0, 0.3);
+}
+
+.team-card.co-lead:hover .initials {
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+  box-shadow: 0 0 15px rgba(0, 243, 255, 0.3);
+}
+
+.team-card .name {
+  font-size: 1.1rem;
+  margin-bottom: 5px;
+  color: white;
+}
+
+.team-card .role {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.glow-ring {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.05) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.team-card:hover .glow-ring {
+  opacity: 1;
+}
+
+/* Gallery Props */
+.gallery-item {
+  height: 250px;
+  background: linear-gradient(45deg, #111, #222);
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #555;
+  transition: all 0.3s ease;
+}
+
+.gallery-item:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 20px rgba(0, 243, 255, 0.1);
+}
+
+/* About Animation */
+.quantum-ring {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.ring-1 {
+  width: 200px;
+  height: 200px;
+  border: 2px solid var(--accent-cyan);
+  animation: spin 10s linear infinite;
+}
+
+.ring-2 {
+  width: 300px;
+  height: 300px;
+  border: 1px dashed var(--accent-purple);
+  animation: spin-reverse 15s linear infinite;
+}
+
+@keyframes spin {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spin-reverse {
+  100% {
+    transform: rotate(-360deg);
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-deep);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent-orange);
+  border-radius: 4px;
+}
+
+/* Nexus Division Badges */
+.nexus-badge {
+  display: inline-block;
+  padding: 10px 25px;
+  background: rgba(11, 14, 20, 0.8);
+  border: 1px solid rgba(0, 243, 255, 0.2);
+  color: var(--text-muted);
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  letter-spacing: 1px;
+  position: relative;
+  transition: all 0.3s ease;
+  clip-path: polygon(10% 0, 100% 0, 100% 70%, 90% 100%, 0% 100%, 0% 30%);
+  cursor: default;
+}
+
+.nexus-badge::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--accent-cyan);
+  opacity: 0.5;
+  transition: all 0.3s ease;
+}
+
+.nexus-badge:hover {
+  background: rgba(0, 243, 255, 0.1);
+  color: white;
+  transform: translateY(-3px) scale(1.05);
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 15px rgba(0, 243, 255, 0.2);
+}
+
+.nexus-badge:hover::before {
+  opacity: 1;
+  box-shadow: 0 0 10px var(--accent-cyan);
+}
